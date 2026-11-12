@@ -1,0 +1,225 @@
+{
+  "_note": "Emergency Protocol Matrix (Table 1). This file is the single source of every correct answer. The rule-based engine reads it; Gemini only rephrases the 'approved' feedback. Edit here, not in code.",
+  "rows": {
+    "EQ-CLASS": {
+      "scenario": "earthquake",
+      "situation": "Ground shaking while inside a classroom",
+      "correctAction": "Duck, Cover, and Hold",
+      "source": "PHIVOLCS Duck-Cover-Hold; CDRRMO San Pablo City Earthquake Preparedness (guidelines given by Dr. Beda)",
+      "approved": {
+        "aligned": "You dropped, took cover under your desk, and held on. That protects your head and body from falling objects.",
+        "partial": "Protecting your head is good, but a sturdy desk gives better cover. Duck, Cover, and Hold under it when you can.",
+        "wrong": "Running while the ground shakes can make you fall or get hit. Duck, Cover, and Hold where you are."
+      }
+    },
+    "EQ-HALL": {
+      "scenario": "earthquake",
+      "situation": "Ground shaking while in a hallway or near windows and glass doors",
+      "correctAction": "Drop, Cover, and Hold On where you are, protect the head and neck, move away from windows and glass; do not run toward the stairs while shaking continues",
+      "source": "PHIVOLCS Duck-Cover-Hold; guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "You moved away from the glass and protected your head and neck. Staying put until the shaking stops is the safe choice.",
+        "partial": "Covering your head helps, but stay away from windows and glass that can shatter.",
+        "wrong": "Do not run to the stairs while the ground is shaking. Drop, cover your head and neck, and stay away from glass."
+      }
+    },
+    "EQ-LIB": {
+      "scenario": "earthquake",
+      "situation": "Ground shaking while in the library or a laboratory with tall shelves or equipment",
+      "correctAction": "Drop, Cover, and Hold under a sturdy table or desk, away from shelves, glass, and objects that can fall",
+      "source": "PHIVOLCS Duck-Cover-Hold; guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "You took cover under a sturdy table, away from shelves and equipment that can fall.",
+        "partial": "Getting low is right, but move away from the shelves first. They can tip over.",
+        "wrong": "Tall shelves and equipment can fall during shaking. Get under a sturdy table away from them."
+      }
+    },
+    "EQ-DCH": {
+      "scenario": "earthquake",
+      "situation": "Order of protective actions during shaking",
+      "correctAction": "Drop, then Cover, then Hold",
+      "source": "PHIVOLCS Duck-Cover-Hold",
+      "approved": {
+        "aligned": "Correct order: Drop to the floor, Cover your head under something sturdy, Hold on until the shaking stops.",
+        "partial": "",
+        "wrong": "The order is Drop, Cover, Hold. Drop first so you don't fall, then cover, then hold on."
+      }
+    },
+    "EQ-EVAC": {
+      "scenario": "earthquake",
+      "situation": "Shaking has stopped and the classroom exit is clear",
+      "correctAction": "Evacuate calmly by walking, not running, protect the head, use the stairs and not an elevator, follow the marked exit route to the assembly area",
+      "source": "PHIVOLCS; CDRRMO San Pablo City Earthquake Preparedness; guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "You walked out calmly, protected your head, and followed the marked route using the stairs.",
+        "partial": "Leaving is right. Remember to protect your head from falling debris as you walk.",
+        "wrong": "Running or using an elevator after an earthquake is unsafe. Walk calmly, protect your head, and use the stairs."
+      }
+    },
+    "EQ-STAIR": {
+      "scenario": "earthquake",
+      "situation": "Shaking has stopped; primary stairwell exit is blocked or damaged",
+      "correctAction": "Proceed to the pre-mapped alternate stairwell/route toward the designated assembly area",
+      "source": "CDRRMO San Pablo City Earthquake Preparedness; school evacuation plan (guidelines given by Dr. Beda)",
+      "approved": {
+        "aligned": "You checked the map and switched to the alternate stairwell instead of risking the damaged one.",
+        "partial": "",
+        "wrong": "A damaged stairwell can collapse. Use the pre-mapped alternate route shown on the map."
+      }
+    },
+    "EQ-REENTER": {
+      "scenario": "earthquake",
+      "situation": "At the assembly area and wanting to go back inside for a bag or phone",
+      "correctAction": "Do not re-enter the building until authorities declare it safe; stay at the assembly area and report to the teacher for the headcount",
+      "source": "CDRRMO San Pablo City Earthquake Preparedness, after-earthquake steps; guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "You stayed at the assembly area and reported for the headcount. Belongings can be replaced; you cannot.",
+        "partial": "Staying outside is right. Also report to your teacher so the headcount is complete.",
+        "wrong": "Aftershocks can happen. Never go back inside until authorities say the building is safe."
+      }
+    },
+    "FI-ALARM": {
+      "scenario": "fire",
+      "situation": "The fire alarm sounds but no fire or smoke is visible",
+      "correctAction": "Treat it as real: stop the activity, leave belongings, walk to the nearest marked exit and the assembly area without using an elevator",
+      "source": "BFP fire evacuation procedures; guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "You treated the alarm as real, left your things, and walked to the nearest marked exit.",
+        "partial": "Leaving is right, but don't stop to pack. Leave belongings behind.",
+        "wrong": "Always treat a fire alarm as real. Waiting or packing wastes time you may not have."
+      }
+    },
+    "FI-SMOKE": {
+      "scenario": "fire",
+      "situation": "Smoke detected in a hallway",
+      "correctAction": "Stay low, cover nose and mouth, and move away from the smoke toward the nearest marked exit",
+      "source": "BFP fire evacuation protocol; CDRRMO San Pablo City Fire Preparedness",
+      "approved": {
+        "aligned": "You covered your nose and mouth with a wet cloth, stayed low, and moved away from the smoke.",
+        "partial": "Covering with your hand helps a little, but a wet cloth filters smoke much better. Stay low too.",
+        "wrong": "Do not try to fight the fire. Cover your nose and mouth, stay low, and move away toward an exit."
+      }
+    },
+    "FI-EXIT": {
+      "scenario": "fire",
+      "situation": "Primary exit is blocked by fire or smoke",
+      "correctAction": "Take the pre-mapped alternate fire exit route to the designated assembly area",
+      "source": "BFP fire evacuation protocol; CDRRMO San Pablo City Fire Preparedness",
+      "approved": {
+        "aligned": "You avoided the blocked exit and took the pre-mapped alternate fire exit.",
+        "partial": "",
+        "wrong": "Never pass through fire or heavy smoke. Use the alternate fire exit shown on the map."
+      }
+    },
+    "FI-DOOR": {
+      "scenario": "fire",
+      "situation": "Door handle feels hot before opening it to exit a room",
+      "correctAction": "Do not open the door; take the pre-mapped alternate route or, if none is available, stay and signal for help",
+      "source": "CDRRMO San Pablo City Fire Preparedness, In Case of Fire",
+      "approved": {
+        "aligned": "You kept the hot door closed. Fire is likely on the other side.",
+        "partial": "",
+        "wrong": "A hot handle means fire may be right behind the door. Keep it closed."
+      }
+    },
+    "FI-TRAP": {
+      "scenario": "fire",
+      "situation": "Trapped in a room with no accessible exit route",
+      "correctAction": "Stay in the room and signal for help using a bright-colored cloth at the window or by making noise",
+      "source": "CDRRMO San Pablo City Fire Preparedness",
+      "approved": {
+        "aligned": "With no safe exit, you stayed and signaled for help at the window. Rescuers can find you.",
+        "partial": "",
+        "wrong": "Jumping or hiding makes rescue harder. Stay in the room and signal at the window with a bright cloth or noise."
+      }
+    },
+    "EQ-KIT": {
+      "scenario": "earthquake",
+      "situation": "Before an earthquake: preparing an emergency go-bag",
+      "correctAction": "Prepare an emergency go-bag with drinking water, a flashlight, a first-aid kit, a whistle, a battery radio with extra batteries, and copies of IDs and emergency contacts",
+      "source": "CDRRMO San Pablo City Earthquake Preparedness (before an earthquake); to be validated by Dr. Beda",
+      "approved": {
+        "aligned": "Your go-bag has the essentials. Keeping one ready means you can leave right away.",
+        "partial": "Good start, but some essentials are missing or you packed things you will not need.",
+        "wrong": "A go-bag should hold only life-saving essentials. Remove the extras and pack water, light, first aid and a whistle."
+      }
+    },
+    "FI-HAZARD": {
+      "scenario": "fire",
+      "situation": "Before a fire: spotting fire hazards in the classroom",
+      "correctAction": "Avoid overloaded outlets and damaged wires, keep paper and other things that burn away from heat, and keep exits clear",
+      "source": "CDRRMO San Pablo City Fire Preparedness (fire prevention); BFP",
+      "approved": {
+        "aligned": "You found the fire hazards. Reporting them early prevents fires before they start.",
+        "partial": "You found some of the hazards, but missed others. Look at outlets, wires and the exit door.",
+        "wrong": "Some of what you picked is safety equipment, not a hazard. Look for things that can start or spread a fire."
+      }
+    },
+    "EQ-AFTERSHOCK": {
+      "scenario": "earthquake",
+      "situation": "An aftershock while evacuating",
+      "correctAction": "Stop, Drop, Cover and Hold where you are, away from windows and falling objects, then continue calmly when the shaking stops",
+      "source": "PHIVOLCS Duck-Cover-Hold; CDRRMO San Pablo City Earthquake Preparedness (expect aftershocks)",
+      "approved": {
+        "aligned": "You dropped and covered again. Aftershocks can be as dangerous as the first quake.",
+        "partial": "Protecting yourself is right. Move away from glass and loose objects if you can.",
+        "wrong": "Do not keep running during an aftershock. Drop, Cover and Hold until it stops."
+      }
+    },
+    "EQ-AFTER": {
+      "scenario": "earthquake",
+      "situation": "After the earthquake at the assembly area",
+      "correctAction": "Check yourself for injuries, report to your teacher for the headcount, stay out of the building, and wait for the all-clear from authorities",
+      "source": "CDRRMO San Pablo City Earthquake Preparedness (after an earthquake); guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "Correct order. The headcount tells rescuers who is still missing, so it comes right after checking yourself.",
+        "partial": "",
+        "wrong": "Check yourself first, report for the headcount, stay outside, then wait for the all-clear."
+      }
+    },
+    "FI-AFTER": {
+      "scenario": "fire",
+      "situation": "After the fire evacuation at the assembly area",
+      "correctAction": "Check yourself for injuries, report to your teacher for the headcount, stay out of the building, and wait for the all-clear from the BFP",
+      "source": "BFP fire evacuation procedures; guidelines given by Dr. Beda",
+      "approved": {
+        "aligned": "Correct order. Never go back inside until the BFP says it is safe.",
+        "partial": "",
+        "wrong": "Check yourself first, report for the headcount, stay outside, then wait for the all-clear."
+      }
+    },
+    "FI-SMALL": {
+      "scenario": "fire",
+      "situation": "Discovering a small fire (a trash bin just caught fire)",
+      "correctAction": "Shout \"Fire!\" and raise the alarm first; use a fire extinguisher only while the fire is still small and your exit is behind you; if it grows, leave and evacuate",
+      "source": "BFP fire safety (incipient-stage fires); CDRRMO San Pablo City Fire Preparedness; to be validated by Dr. Beda",
+      "approved": {
+        "aligned": "Raising the alarm first warns everyone and gets help on the way.",
+        "partial": "An extinguisher can help, but raise the alarm first so everyone is warned.",
+        "wrong": "Never ignore a fire or throw drinks on it. Raise the alarm first."
+      }
+    },
+    "FI-RAISE": {
+      "scenario": "fire",
+      "situation": "Activating the manual fire alarm",
+      "correctAction": "Break the glass of the nearest manual fire alarm and pull the lever down to warn everyone in the building",
+      "source": "BFP fire safety; school fire evacuation plan (to be validated by Dr. Beda)",
+      "approved": {
+        "aligned": "You raised the alarm. Everyone in the building is now warned.",
+        "partial": "",
+        "wrong": ""
+      }
+    },
+    "FI-EXT": {
+      "scenario": "fire",
+      "situation": "Using a fire extinguisher on a small fire (P.A.S.S.)",
+      "correctAction": "P.A.S.S.: Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side",
+      "source": "BFP fire extinguisher use (P.A.S.S.); to be validated by Dr. Beda",
+      "approved": {
+        "aligned": "Perfect P.A.S.S.: you aimed at the base and swept until the fire was out.",
+        "partial": "The fire is out, but aim at the BASE of the flames, not the top. That is where the fuel is.",
+        "wrong": "Aim at the base of the fire and sweep side to side."
+      }
+    }
+  }
+}

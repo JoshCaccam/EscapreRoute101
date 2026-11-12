@@ -1,0 +1,648 @@
+{
+  "_note": "Scenario content. 'severities' controls how many pre-mapped routes are blocked. 'interactions' are the pop-up questions (?) and actions (!) shown at each node. Each choice has a grade: best = protocol-aligned (green), acceptable = still safe but not the matrix answer (orange), wrong = retry (red). All wording must be validated by Dr. Beda before user testing. trapRooms: in these rooms the door is cut off by fire, so the student must apply stay-and-signal. severities.*.by = briefing text per disaster (PEIS = PHIVOLCS Earthquake Intensity Scale).",
+  "disasters": {
+    "earthquake": {
+      "label": "Earthquake",
+      "icon": "quake"
+    },
+    "fire": {
+      "label": "Fire",
+      "icon": "fire"
+    }
+  },
+  "severities": {
+    "minor": {
+      "label": "Minor Hazard",
+      "summary": "Localized hazard. Your primary route is usable.",
+      "blockRoutes": 0,
+      "by": {
+        "earthquake": {
+          "intensity": "PEIS IV–V · strong",
+          "story": "Strong shaking. Objects fall from shelves, but the building is not damaged and every route is open."
+        },
+        "fire": {
+          "intensity": "Small fire",
+          "story": "A trash bin caught fire near you. The fire is still small: raise the alarm, and you may put it out with an extinguisher before evacuating."
+        }
+      }
+    },
+    "severe": {
+      "label": "Severe Hazard",
+      "summary": "Your primary route is blocked. Use a pre-mapped alternate route.",
+      "blockRoutes": 1,
+      "by": {
+        "earthquake": {
+          "intensity": "PEIS VI–VII · destructive",
+          "story": "Very strong shaking. Walls crack, debris falls, and your main stairway is damaged. Aftershocks are expected."
+        },
+        "fire": {
+          "intensity": "Spreading fire",
+          "story": "A fire broke out on your floor. Smoke is spreading and your main exit is blocked. It is too big to fight: evacuate."
+        }
+      }
+    },
+    "extreme": {
+      "label": "Extreme Hazard",
+      "summary": "Primary and one alternate route are blocked. Find the remaining route or stay and signal for help.",
+      "blockRoutes": 2,
+      "by": {
+        "earthquake": {
+          "intensity": "PEIS VIII+ · very destructive",
+          "story": "Violent shaking. The power is out, two routes are blocked, and strong aftershocks will follow."
+        },
+        "fire": {
+          "intensity": "Large fire",
+          "story": "A large fire with thick smoke. The power is out and two routes are blocked. Stay low and get out, or stay and signal if trapped."
+        }
+      }
+    }
+  },
+  "trapRooms": {
+    "fire": {
+      "extreme": [
+        "r:126",
+        "r:234",
+        "r:334",
+        "r:NUR"
+      ]
+    }
+  },
+  "interactions": [
+    {
+      "id": "eq-class",
+      "disaster": "earthquake",
+      "atSpawnOnly": true,
+      "type": "question",
+      "protocol": "EQ-CLASS",
+      "prompt": "The ground suddenly starts shaking while you are in class. What do you do?",
+      "choices": [
+        {
+          "text": "Duck under your desk, cover your head, and hold on to the desk",
+          "grade": "best"
+        },
+        {
+          "text": "Crouch low beside your chair and cover your head and neck with your arms",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Run out to the hallway and head for the stairs",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing"
+      ]
+    },
+    {
+      "id": "eq-lib",
+      "disaster": "earthquake",
+      "atSpawnOnly": true,
+      "type": "question",
+      "protocol": "EQ-LIB",
+      "prompt": "The ground starts shaking. Tall shelves, glassware or equipment are around you. What do you do?",
+      "choices": [
+        {
+          "text": "Get under a sturdy table away from the shelves and hold on",
+          "grade": "best"
+        },
+        {
+          "text": "Crouch down right where you are, next to the shelf",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Hold the shelf so it won't fall",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "lab",
+        "library",
+        "canteen"
+      ]
+    },
+    {
+      "id": "eq-hall",
+      "disaster": "earthquake",
+      "atSpawnOnly": true,
+      "type": "question",
+      "protocol": "EQ-HALL",
+      "prompt": "You are in the hallway beside the windows when the ground starts shaking. What do you do?",
+      "choices": [
+        {
+          "text": "Move away from the windows, drop, and protect your head and neck",
+          "grade": "best"
+        },
+        {
+          "text": "Drop and cover your head where you are, beside the window",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Run to the stairs to get out quickly",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "hallway",
+        "lobby"
+      ]
+    },
+    {
+      "id": "eq-dch",
+      "disaster": "earthquake",
+      "atSpawnOnly": true,
+      "type": "sequence",
+      "protocol": "EQ-DCH",
+      "prompt": "Put the protective actions in the proper order during an earthquake.",
+      "steps": [
+        "Drop",
+        "Cover",
+        "Hold"
+      ],
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab",
+        "hallway",
+        "library",
+        "lobby",
+        "canteen"
+      ]
+    },
+    {
+      "id": "eq-hold",
+      "disaster": "earthquake",
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab",
+        "hallway",
+        "library",
+        "lobby",
+        "canteen"
+      ],
+      "atSpawnOnly": true,
+      "type": "hold",
+      "seconds": 5,
+      "protocol": "EQ-DCH",
+      "prompt": "The ground is still shaking! Hold on to your cover until it stops."
+    },
+    {
+      "id": "eq-evac",
+      "disaster": "earthquake",
+      "atSpawnOnly": true,
+      "endsShaking": true,
+      "type": "question",
+      "protocol": "EQ-EVAC",
+      "prompt": "The shaking has stopped and your exit is clear. How do you leave the building?",
+      "choices": [
+        {
+          "text": "Walk calmly, protect your head, use the stairs, and follow the marked route",
+          "grade": "best"
+        },
+        {
+          "text": "Walk out quickly with your classmates using the stairs",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Run as fast as you can, or take the elevator if there is one",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab",
+        "hallway",
+        "library",
+        "lobby",
+        "canteen"
+      ]
+    },
+    {
+      "id": "eq-stair",
+      "disaster": "earthquake",
+      "whenBlockedHere": true,
+      "type": "question",
+      "protocol": "EQ-STAIR",
+      "prompt": "The stairwell ahead is cracked and blocked by debris. What do you do?",
+      "choices": [
+        {
+          "text": "Check the map and go to the pre-mapped alternate stairwell",
+          "grade": "best"
+        },
+        {
+          "text": "Climb carefully over the debris",
+          "grade": "wrong"
+        },
+        {
+          "text": "Wait in the hallway until someone clears it",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "hallway",
+        "stairwell",
+        "library",
+        "lobby"
+      ]
+    },
+    {
+      "id": "eq-reenter",
+      "disaster": "earthquake",
+      "type": "question",
+      "protocol": "EQ-REENTER",
+      "prompt": "You reached the assembly area, but you left your bag and phone inside. What do you do?",
+      "choices": [
+        {
+          "text": "Stay here and report to your teacher for the headcount",
+          "grade": "best"
+        },
+        {
+          "text": "Stay here, and wait for a friend to tell your teacher",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Run back inside quickly to get them",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "assembly"
+      ]
+    },
+    {
+      "id": "fi-small",
+      "disaster": "fire",
+      "scenes": [
+        "hallway",
+        "lobby",
+        "library",
+        "classroom",
+        "lab",
+        "office",
+        "nursing",
+        "canteen",
+        "stairwell",
+        "outdoor"
+      ],
+      "atFire": true,
+      "maxSeverity": "minor",
+      "type": "question",
+      "protocol": "FI-SMALL",
+      "prompt": "A trash bin near you just caught fire. The fire is still small. What do you do FIRST?",
+      "choices": [
+        {
+          "text": "Shout \"Fire!\" and pull the nearest fire alarm",
+          "grade": "best"
+        },
+        {
+          "text": "Run to get a fire extinguisher right away",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Throw your drink on it and go back to class",
+          "grade": "wrong"
+        }
+      ]
+    },
+    {
+      "id": "fi-alarm",
+      "disaster": "fire",
+      "atSpawnOnly": true,
+      "type": "question",
+      "protocol": "FI-ALARM",
+      "prompt": "The fire alarm rings, but you don't see any fire or smoke. What do you do?",
+      "choices": [
+        {
+          "text": "Treat it as real: stop, leave your things, and walk to the nearest marked exit",
+          "grade": "best"
+        },
+        {
+          "text": "Quickly grab your bag, then walk to the exit",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Stay in the room and wait to find out if it's only a drill",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab",
+        "hallway",
+        "library",
+        "lobby",
+        "canteen"
+      ],
+      "minSeverity": "severe"
+    },
+    {
+      "id": "fi-door",
+      "disaster": "fire",
+      "whenBlockedHere": true,
+      "type": "question",
+      "protocol": "FI-DOOR",
+      "prompt": "You touch the door handle with the back of your hand. It feels hot. What do you do?",
+      "choices": [
+        {
+          "text": "Do not open it. Look for another route, or stay and signal for help",
+          "grade": "best"
+        },
+        {
+          "text": "Open it slowly and peek outside",
+          "grade": "wrong"
+        },
+        {
+          "text": "Open it and run through as fast as you can",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab"
+      ]
+    },
+    {
+      "id": "fi-trap",
+      "disaster": "fire",
+      "whenTrapped": true,
+      "type": "question",
+      "icon": "action",
+      "protocol": "FI-TRAP",
+      "prompt": "There is no safe way out of the room. What do you do?",
+      "choices": [
+        {
+          "text": "Stay in the room and wave a bright-colored cloth at the window or make noise",
+          "grade": "best"
+        },
+        {
+          "text": "Hide quietly under a desk until it's over",
+          "grade": "wrong"
+        },
+        {
+          "text": "Climb out the window and jump",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab"
+      ]
+    },
+    {
+      "id": "fi-signal",
+      "disaster": "fire",
+      "scenes": [
+        "classroom",
+        "office",
+        "nursing",
+        "lab"
+      ],
+      "whenTrapped": true,
+      "type": "signal",
+      "protocol": "FI-TRAP",
+      "endsAwaitingRescue": true,
+      "prompt": "Signal for help! Wave a bright-colored cloth at the window so rescuers can find you."
+    },
+    {
+      "id": "fi-smoke",
+      "disaster": "fire",
+      "type": "question",
+      "protocol": "FI-SMOKE",
+      "prompt": "There is fire and smoke coming out. What will you do?",
+      "choices": [
+        {
+          "text": "Cover your mouth and nose with a wet handkerchief, stay low, and move away from the smoke",
+          "grade": "best"
+        },
+        {
+          "text": "Cover your mouth and nose with your hand and keep walking",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Attempt to put out the fire",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "hallway"
+      ],
+      "minSeverity": "severe"
+    },
+    {
+      "id": "fi-exit",
+      "disaster": "fire",
+      "whenBlockedHere": true,
+      "type": "question",
+      "protocol": "FI-EXIT",
+      "prompt": "The exit ahead is blocked by fire and thick smoke. What do you do?",
+      "choices": [
+        {
+          "text": "Take the pre-mapped alternate fire exit shown on the map",
+          "grade": "best"
+        },
+        {
+          "text": "Cover your face and run through the smoke",
+          "grade": "wrong"
+        },
+        {
+          "text": "Go back to the classroom and wait",
+          "grade": "wrong"
+        }
+      ],
+      "scenes": [
+        "hallway",
+        "stairwell",
+        "library",
+        "lobby"
+      ]
+    },
+    {
+      "id": "fi-hall-end",
+      "disaster": "fire",
+      "scenes": [
+        "hallway"
+      ],
+      "onlyNodes": [
+        "p:hall-end"
+      ],
+      "type": "question",
+      "protocol": "FI-SMOKE",
+      "prompt": "The smoke is getting thicker near the end of the hallway. How do you keep moving?",
+      "choices": [
+        {
+          "text": "Stay low, keep your nose and mouth covered, and follow the wall to the marked exit",
+          "grade": "best"
+        },
+        {
+          "text": "Cover your nose with your hand only and keep walking low toward the exit",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Go back the way you came and wait in a room",
+          "grade": "wrong"
+        }
+      ]
+    },
+    {
+      "id": "eq-aftershock",
+      "disaster": "earthquake",
+      "scenes": [],
+      "event": true,
+      "type": "question",
+      "protocol": "EQ-AFTERSHOCK",
+      "prompt": "An aftershock hits while you are evacuating! What do you do?",
+      "choices": [
+        {
+          "text": "Stop, drop, cover your head and neck, and hold on until it stops",
+          "grade": "best"
+        },
+        {
+          "text": "Crouch down where you are, even if you are near the windows",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Run faster to get out before it gets worse",
+          "grade": "wrong"
+        }
+      ]
+    },
+    {
+      "id": "eq-crowd",
+      "disaster": "earthquake",
+      "scenes": [
+        "stairwell"
+      ],
+      "minSeverity": "severe",
+      "type": "question",
+      "protocol": "EQ-EVAC",
+      "prompt": "The stairs are crowded and some students are pushing. What do you do?",
+      "choices": [
+        {
+          "text": "Walk, do not run or push, keep to the side and hold the handrail",
+          "grade": "best"
+        },
+        {
+          "text": "Wait at the top until the stairs are almost empty",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Push through so you can get down faster",
+          "grade": "wrong"
+        }
+      ]
+    },
+    {
+      "id": "fi-crowd",
+      "disaster": "fire",
+      "scenes": [
+        "stairwell"
+      ],
+      "minSeverity": "severe",
+      "type": "question",
+      "protocol": "FI-ALARM",
+      "prompt": "Smoke and a crowd are in the stairwell. Students are panicking. What do you do?",
+      "choices": [
+        {
+          "text": "Stay calm, walk, do not push, and keep moving to the marked exit",
+          "grade": "best"
+        },
+        {
+          "text": "Stop and wait for the crowd to pass you",
+          "grade": "acceptable"
+        },
+        {
+          "text": "Run and push past the others",
+          "grade": "wrong"
+        }
+      ]
+    },
+    {
+      "id": "eq-after",
+      "disaster": "earthquake",
+      "scenes": [
+        "assembly",
+        "outdoor"
+      ],
+      "onlyNodes": [
+        "quad",
+        "gate:main"
+      ],
+      "type": "sequence",
+      "protocol": "EQ-AFTER",
+      "prompt": "You are safe outside. Put the after-earthquake steps in order.",
+      "steps": [
+        "Check yourself for injuries",
+        "Report to your teacher for the headcount",
+        "Stay outside, do not go back in",
+        "Wait for the all-clear"
+      ]
+    },
+    {
+      "id": "fi-after",
+      "disaster": "fire",
+      "scenes": [
+        "assembly",
+        "outdoor"
+      ],
+      "onlyNodes": [
+        "quad",
+        "gate:main"
+      ],
+      "type": "sequence",
+      "protocol": "FI-AFTER",
+      "prompt": "You are safe outside. Put the after-fire steps in order.",
+      "steps": [
+        "Check yourself for injuries",
+        "Report to your teacher for the headcount",
+        "Stay outside, do not go back in",
+        "Wait for the all-clear"
+      ]
+    }
+  ],
+  "dynamic": {
+    "_note": "Dynamic hazards: every N moves the fire spreads (blocks one more side path) or an aftershock hits. Rule-based; the route shown on the map always stays open.",
+    "fire": {
+      "minor": {
+        "every": 10
+      },
+      "severe": {
+        "every": 5
+      },
+      "extreme": {
+        "every": 4
+      }
+    },
+    "earthquake": {
+      "minor": {
+        "at": [
+          6
+        ]
+      },
+      "severe": {
+        "at": [
+          5,
+          10
+        ]
+      },
+      "extreme": {
+        "at": [
+          4,
+          8,
+          12
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_note": "Fire safety equipment the player can find and use. Placed on walkable nodes; confirm the real locations on site. type: alarm (manual fire alarm), extinguisher (fire extinguisher cabinet), hose (fire hose reel).",
+  "items": [
+    { "node": "c:1-1M", "type": "alarm" }, { "node": "c:1-2M", "type": "alarm" }, { "node": "c:1-3M", "type": "alarm" },
+    { "node": "c:2-2N", "type": "alarm" }, { "node": "c:2-3N", "type": "alarm" }, { "node": "c:2-4N", "type": "alarm" },
+    { "node": "c:3-1", "type": "alarm" }, { "node": "c:3-2N", "type": "alarm" }, { "node": "c:3-3N", "type": "alarm" }, { "node": "c:3-4", "type": "alarm" },
+    { "node": "p:space", "type": "alarm" }, { "node": "p:lib-exit", "type": "alarm" },
+
+    { "node": "c:1-1W", "type": "extinguisher" }, { "node": "c:1-1E", "type": "extinguisher" },
+    { "node": "c:1-2W", "type": "extinguisher" }, { "node": "c:1-2E", "type": "extinguisher" },
+    { "node": "c:1-3W", "type": "extinguisher" }, { "node": "c:1-3E", "type": "extinguisher" },
+    { "node": "c:2-2S", "type": "extinguisher" }, { "node": "c:2-3S", "type": "extinguisher" }, { "node": "c:2-4S", "type": "extinguisher" },
+    { "node": "c:3-2", "type": "extinguisher" }, { "node": "c:3-3", "type": "extinguisher" }, { "node": "c:3-4", "type": "extinguisher" },
+    { "node": "p:hall-b", "type": "extinguisher" }, { "node": "p:lib-counter", "type": "extinguisher" },
+
+    { "node": "p:hall-end", "type": "hose" }, { "node": "p:s2s-landing", "type": "hose" },
+    { "node": "c:2-2N", "type": "hose" }, { "node": "c:2-3N", "type": "hose" }, { "node": "c:3-1", "type": "hose" }, { "node": "c:1-2M", "type": "hose" }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "_note": "Photo (pixel-art) nodes: the Library -> Quadrangle walk drawn by the team. Each image already has arrows drawn in it; 'arrows' gives each arrow's center (% of image width/height, found by scripts/find-arrows.mjs) so the game places its clickable arrow exactly on top. An exit without a painted arrow uses the default arrow position. 'lock' = never passable (shows a message). Variants: 'earthquake' and 'question' replace 'image'. 'bubble' = speech bubble position. 'map' = position on the floor map (floor 0 = basement); 'vert' = sits in a north-south hallway.",
+  "nodes": {
+    "p:lib-carrel": {
+      "name": "Library · Reading carrels", "kind": "Library (Basement)", "scene": "library", "spawn": true, "floor": 0, "map": [27, 280], "vert": true,
+      "image": "/scenes/lib-carrel.png", "arrows": { "left": [38.46, 76.5] },
+      "exits": [{ "dir": "left", "to": "p:lib-reading" }]
+    },
+    "p:lib-reading": {
+      "name": "Library · Reading area", "kind": "Library (Basement)", "scene": "library", "floor": 0, "map": [27, 240], "vert": true,
+      "image": "/scenes/lib-reading.png", "arrows": { "right": [60.95, 75.25], "backward": [49.82, 89.5] },
+      "exits": [{ "dir": "right", "to": "p:lib-shelves" }, { "dir": "backward", "to": "p:lib-carrel" }]
+    },
+    "p:lib-shelves": {
+      "name": "Library · Management shelves", "kind": "Library (Basement)", "scene": "library", "floor": 0, "map": [27, 200], "vert": true,
+      "image": "/scenes/lib-shelves.png", "arrows": { "forward": [49.72, 63.25], "right": [61.35, 77.0] },
+      "exits": [{ "dir": "forward", "to": "p:lib-counter" }, { "dir": "right", "to": "p:lib-reading" }]
+    },
+    "p:lib-counter": {
+      "name": "Library · Books counter", "kind": "Library (Basement)", "scene": "library", "floor": 0, "map": [27, 160], "vert": true,
+      "image": "/scenes/lib-counter.png", "arrows": { "forward": [49.72, 61.22], "left": [38.46, 75.26] },
+      "exits": [{ "dir": "forward", "to": "p:lib-exit" }, { "dir": "left", "to": "p:lib-shelves" }]
+    },
+    "p:lib-exit": {
+      "name": "Library · Exit door", "kind": "Library (Basement)", "scene": "library", "floor": 0, "map": [27, 112], "vert": true,
+      "image": "/scenes/lib-exit-fire.png", "imageFireOnly": true,
+      "arrows": { "left": [38.46, 75.26], "backward": [49.91, 89.8] },
+      "exits": [{ "dir": "left", "to": "p:s2s-basement" }, { "dir": "backward", "to": "p:lib-counter" }]
+    },
+    "p:s2s-basement": {
+      "name": "Library Stairs · Basement", "kind": "Stairwell (2nd Bldg, north)", "scene": "stairwell", "floor": 0, "map": [52, 80],
+      "image": "/scenes/s2s-basement.png", "arrows": { "forward": [49.73, 64.41], "right": [60.94, 77.72] },
+      "exits": [{ "dir": "forward", "to": "p:s2s-landing" }, { "dir": "right", "to": "p:lib-exit" }]
+    },
+    "p:s2s-landing": {
+      "name": "Library Stairs · Landing", "kind": "Stairwell (2nd Bldg, north)", "scene": "stairwell", "floor": 0, "map": [52, 80],
+      "image": "/scenes/s2s-landing.png", "arrows": { "forward": [49.64, 63.48], "right": [60.83, 76.61] },
+      "exits": [{ "dir": "forward", "to": "p:s2s-flight" }, { "dir": "right", "to": "p:s2s-flight" }, { "dir": "backward", "to": "p:s2s-basement" }]
+    },
+    "p:s2s-flight": {
+      "name": "Library Stairs · Going up", "kind": "Stairwell (2nd Bldg, north)", "scene": "stairwell", "floor": 0, "map": [52, 80],
+      "image": "/scenes/s2s-flight.png", "arrows": { "forward": [49.72, 61.58], "backward": [49.91, 88.31] },
+      "exits": [{ "dir": "forward", "to": "p:s2s-1f" }, { "dir": "backward", "to": "p:s2s-landing" }]
+    },
+    "p:s2s-1f": {
+      "name": "Library Stairs · 1st Floor", "kind": "Stairwell (2nd Bldg, north)", "scene": "stairwell", "floor": 1, "map": [52, 80],
+      "image": "/scenes/s2s-1f-landing.png", "arrows": { "forward": [49.71, 60.97], "left": [38.24, 75.0] },
+      "exits": [{ "dir": "forward", "to": "p:stairhall" }, { "dir": "left", "to": "s:2N-2" }, { "dir": "backward", "to": "p:s2s-flight" }]
+    },
+    "p:stairhall": {
+      "name": "2nd Bldg · 1st Floor (north, by the stairs)", "kind": "Hallway", "scene": "lobby", "floor": 1, "map": [24, 76], "vert": true,
+      "image": "/scenes/b2-1f-stairhall.png", "arrows": { "forward": [54.68, 58.42], "left": [43.21, 72.45] },
+      "exits": [
+        { "dir": "forward", "to": "p:space" },
+        { "dir": "left", "to": null, "lock": "No exit to the Quadrangle on this side. Walk south through the hallway past the Cashier and the Dean's rooms." },
+        { "dir": "right", "to": "c:1-1W" },
+        { "dir": "backward", "to": "p:s2s-1f" }
+      ]
+    },
+    "p:space": {
+      "name": "2nd Bldg · 1st Floor (open space)", "kind": "Hallway space by the Library Stairs", "scene": "lobby", "floor": 1, "map": [24, 100], "vert": true,
+      "image": "/scenes/b2-1f-space.png", "arrows": { "forward": [49.9, 60.97], "backward": [49.9, 89.8] },
+      "exits": [{ "dir": "forward", "to": "p:cashier" }, { "dir": "backward", "to": "p:stairhall" }]
+    },
+    "p:cashier": {
+      "name": "Cashier", "kind": "2nd Building · 1st Floor (north)", "scene": "lobby", "spawn": true, "floor": 1, "map": [24, 130], "vert": true,
+      "image": "/scenes/b2-1f-cashier.png", "arrows": { "forward": [49.71, 61.99], "right": [61.57, 76.28], "backward": [49.9, 90.56] },
+      "exits": [
+        { "dir": "forward", "to": "p:hall-a" },
+        { "dir": "right", "to": null, "lock": "This leads into the cashier office. It is not an exit route." },
+        { "dir": "backward", "to": "p:space" }
+      ]
+    },
+    "p:hall-a": {
+      "name": "Dean's Area", "kind": "2nd Building · 1st Floor (middle)", "scene": "hallway", "spawn": true, "floor": 1, "map": [24, 180], "vert": true,
+      "image": "/scenes/b2-1f-hall-a.png", "arrows": { "forward": [54.49, 63.78], "left": [43.02, 77.81] },
+      "variants": {
+        "question": { "image": "/scenes/b2-1f-hall-a-question.png", "arrows": { "forward": [49.71, 62.76], "left": [38.24, 76.79] }, "bubble": [62.5, 28.1] },
+        "earthquake": { "image": "/scenes/b2-1f-hall-a-quake.png", "arrows": { "forward": [49.71, 61.22], "backward": [49.9, 89.8] } }
+      },
+      "exits": [
+        { "dir": "forward", "to": "p:hall-b" },
+        { "dir": "left", "to": null, "lock": "That is a Dean's office door, not an exit route. Keep to the hallway." },
+        { "dir": "backward", "to": "p:cashier" }
+      ]
+    },
+    "p:hall-b": {
+      "name": "2nd Bldg · 1st Floor Hallway", "kind": "Hallway (Dean's rooms)", "scene": "hallway", "floor": 1, "map": [24, 214], "vert": true,
+      "image": "/scenes/b2-1f-hall-b.png", "arrows": { "forward": [52.08, 63.78], "left": [40.72, 77.81], "right": [63.83, 78.06], "backward": [52.27, 92.35] },
+      "variants": {
+        "earthquake": { "image": "/scenes/b2-1f-hall-b-quake.png", "arrows": { "forward": [51.43, 63.68], "backward": [51.63, 92.33] } }
+      },
+      "exits": [
+        { "dir": "forward", "to": "p:hall-end" },
+        { "dir": "left", "to": null, "lock": "That is an office door, not an exit route." },
+        { "dir": "right", "to": null, "lock": "There is only a railing here. Follow the hallway to the marked exit." },
+        { "dir": "backward", "to": "p:hall-a" }
+      ]
+    },
+    "p:hall-end": {
+      "name": "2nd Bldg · 1st Floor Hallway (south end)", "kind": "Hallway", "scene": "hallway", "floor": 1, "map": [24, 250], "vert": true,
+      "image": "/scenes/b2-1f-hall-end.png", "arrows": { "forward": [51.82, 60.97], "backward": [51.82, 89.54] }, "bubble": [65.0, 35.1],
+      "variants": {
+        "earthquake": { "image": "/scenes/b2-1f-hall-end-quake.png", "arrows": { "forward": [49.71, 63.78], "backward": [49.9, 92.35] }, "bubble": null }
+      },
+      "exits": [{ "dir": "forward", "to": "p:turn" }, { "dir": "backward", "to": "p:hall-b" }]
+    },
+    "p:turn": {
+      "name": "Corner hallway to the Quadrangle", "kind": "2nd Building · south corner", "scene": "outdoor", "floor": 1, "map": [24, 284], "vert": true,
+      "image": "/scenes/walkway-turn.png", "arrows": { "forward": [49.71, 63.78], "backward": [49.9, 92.35] },
+      "exits": [{ "dir": "forward", "to": "p:walkway" }, { "dir": "backward", "to": "p:hall-end" }]
+    },
+    "p:walkway": {
+      "name": "Corner hallway (by the Restrooms)", "kind": "2nd Building · south corner", "scene": "outdoor", "floor": 1, "map": [60, 284],
+      "image": "/scenes/walkway.png", "arrows": { "forward": [49.71, 63.78], "backward": [49.9, 92.35] },
+      "exits": [{ "dir": "forward", "to": "p:gate" }, { "dir": "backward", "to": "p:turn" }]
+    },
+    "p:gate": {
+      "name": "Steps down to the Quadrangle", "kind": "Exit to the assembly area", "scene": "outdoor", "floor": 1, "map": [112, 284],
+      "image": "/scenes/quad-gate.png", "arrows": { "forward": [49.71, 63.78], "backward": [49.9, 92.35] },
+      "exits": [{ "dir": "forward", "to": "quad" }, { "dir": "backward", "to": "p:walkway" }]
+    }
+  }
+}
