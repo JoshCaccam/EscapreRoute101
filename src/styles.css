@@ -387,3 +387,277 @@ p { margin: 0.35em 0; }
   .stage { width: min(100%, calc((100dvh - 110px) * 4 / 3)); }
   .hud, .hint-bar { padding-top: 4px; padding-bottom: 4px; }
 }
+
+/* src/screens/login.css  (all classes prefixed lg- so nothing clashes with menu.css) */
+
+.lg-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 150, 40, 0.18), transparent 60%),
+    linear-gradient(180deg, #1b2733 0%, #0e151c 100%);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+}
+
+.lg-card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---- Logo ---- */
+.lg-logo {
+  margin: 0 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 0 #5a2a00, 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+.lg-logo-top {
+  font-size: 46px;
+  color: #ff5a1f;
+  -webkit-text-stroke: 2px #6b1d00;
+}
+.lg-logo-bottom {
+  font-size: 40px;
+  color: #ffb62b;
+  -webkit-text-stroke: 2px #6b3a00;
+}
+
+.lg-title {
+  margin: 8px 0 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e8eef5;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Inputs ---- */
+.lg-field {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(20, 32, 44, 0.85);
+  border: 2px solid #4d6b82;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lg-field:focus-within {
+  border-color: #ffb62b;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 182, 43, 0.45);
+}
+.lg-icon {
+  display: grid;
+  place-items: center;
+  color: #cfd9e3;
+  flex: none;
+}
+.lg-icon-key {
+  color: #ffb62b;
+}
+.lg-field input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font-size: 16px; /* 16px stops iOS zoom on focus */
+}
+.lg-field input::placeholder {
+  color: #9db0c0;
+}
+.lg-eye {
+  flex: none;
+  background: transparent;
+  border: 0;
+  color: #9db0c0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* ---- Forgot password ---- */
+.lg-forgot-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+.lg-forgot {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #4d6b82;
+  background: rgba(20, 32, 44, 0.85);
+  color: #e8eef5;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ---- Error ---- */
+.lg-error {
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(220, 53, 69, 0.18);
+  border: 1px solid #dc3545;
+  color: #ffb3ba;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---- Sign up pill ---- */
+.lg-signup-pill {
+  margin-top: 4px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 32, 44, 0.85);
+  border: 1px solid #4d6b82;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lg-signup {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #ffb62b;
+  font-weight: 800;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---- Log in button ---- */
+.lg-submit {
+  margin-top: 6px;
+  min-width: 190px;
+  height: 52px;
+  padding: 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 14px;
+  border: 2px solid #8fa6ba;
+  background: linear-gradient(180deg, #56697b 0%, #36444f 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 0 #1f2a33, 0 8px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.lg-submit:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #1f2a33, 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.lg-footer {
+  margin: 18px 0 0;
+  font-size: 11px;
+  color: #7f93a4;
+  text-align: center;
+}
+
+/* src/screens/signup.css  (extends login.css; import both) */
+
+.su-screen {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 210, 140, 0.16), transparent 60%),
+    linear-gradient(180deg, #3a3326 0%, #1a1712 100%);
+}
+
+.su-title {
+  font-size: 24px;
+}
+
+/* Darker, flatter fields like the mockup */
+.su-field {
+  background: rgba(24, 22, 20, 0.92);
+  border-color: #3f3a34;
+  border-radius: 10px;
+}
+.su-field input,
+.su-field select {
+  font-size: 16px;
+}
+
+/* Team/group dropdown */
+.su-select select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #cfd9e3;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #cfd9e3 50%),
+    linear-gradient(135deg, #cfd9e3 50%, transparent 50%);
+  background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 22px;
+}
+.su-select select option {
+  background: #1a1712;
+  color: #fff;
+}
+
+/* Sign up button (gold-ish accent) */
+.su-submit {
+  margin-top: 8px;
+  min-width: 250px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.su-terms {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #d9d2c4;
+  text-align: center;
+}
+.su-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #ffb62b;
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.su-back {
+  margin-top: 2px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 1px solid #5d5548;
+  background: rgba(24, 22, 20, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,7 +1,7 @@
 import { MenuFrame, SrTitle } from '../components/Layout.jsx';
 import { Trophy } from '../components/Icons.jsx';
 
-export default function Home({ onPlay, onGuide, onAch, onCoach }) {
+export default function Home({ onPlay, onGuide, onAch, onCoach, onLogout }) {
   return (
     <MenuFrame className="is-home">
       <SrTitle>Escape Route 101</SrTitle>
@@ -14,6 +14,7 @@ export default function Home({ onPlay, onGuide, onAch, onCoach }) {
         <button className="pill" onClick={onAch}>
           <Trophy size={14} /> Achievements
         </button>
+        <button className="pill" onClick={onLogout}>Log out</button>
       </div>
     </MenuFrame>
   );
