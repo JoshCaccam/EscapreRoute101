@@ -2,6 +2,7 @@
 // Attempts are tied to an anonymized participant code, never a name (RA 10173).
 const KEY_ATTEMPTS = 'er101.attempts';
 const KEY_ACH = 'er101.achievements';
+const KEY_CHARACTER = 'er101.character';
 
 const read = (k, d) => {
   try {
@@ -80,4 +81,15 @@ export function saveAttempt(run, report) {
     decisions: report.decisions.map((d) => ({ protocol: d.protocol, firstGrade: d.firstGrade, attempts: d.attempts })),
   });
   write(KEY_ATTEMPTS, list);
+}
+
+// Local visual appearance preference only (not attached to attempt logs).
+export function loadSavedCharacter(fallback) {
+  const saved = read(KEY_CHARACTER, null);
+  return saved ? { ...fallback, ...saved } : fallback;
+}
+
+export function saveCharacter(character) {
+  write(KEY_CHARACTER, character);
+  return character;
 }
